@@ -1,0 +1,135 @@
+{
+    "version": 1,
+    "name": "Player",
+    "maps": [
+        {
+            "name": "Gameplay",
+            "id": "88bd30ed-956c-4da6-9e15-3012c02f3a99",
+            "actions": [
+                {
+                    "name": "Select",
+                    "type": "Button",
+                    "id": "a5d008a7-49ee-4fc9-b24a-71f3c75a4048",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Move_Camera",
+                    "type": "Button",
+                    "id": "b52859e5-564d-4b22-bdcf-a401a10b362e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Scroll_Wheel",
+                    "type": "Button",
+                    "id": "e10dedec-cd7c-41b7-b85e-bac962bc3928",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "88f98903-ca5d-44bb-ae22-dc29182ecc2f",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard + VirtualMouse",
+                    "action": "Select",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6de960da-5ff2-4f04-b27a-a9c30c8ab822",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard + VirtualMouse",
+                    "action": "Move_Camera",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d9c34ead-b351-47b9-a52b-412ff08b60da",
+                    "path": "<Mouse>/forwardButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard + VirtualMouse",
+                    "action": "Scroll_Wheel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "23cdc9b8-525f-4e43-b700-64f892088ab2",
+                    "path": "<Mouse>/backButton",
+                    "interactions": "",
+                    "processors": "Invert",
+                    "groups": ";Keyboard + VirtualMouse",
+                    "action": "Scroll_Wheel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "New action map",
+            "id": "60795ba5-e778-4852-aab9-eaf87bb85d5c",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "70032f48-1b10-4989-9023-3c92af4ef439",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "a534bb00-eb6b-41f9-8d4e-f740e8c8435b",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard + VirtualMouse",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": [
+        {
+            "name": "Keyboard + VirtualMouse",
+            "bindingGroup": "Keyboard + VirtualMouse",
+            "devices": [
+                {
+                    "devicePath": "<Keyboard>",
+                    "isOptional": false,
+                    "isOR": false
+                },
+                {
+                    "devicePath": "<Mouse>",
+                    "isOptional": false,
+                    "isOR": false
+                }
+            ]
+        }
+    ]
+}
