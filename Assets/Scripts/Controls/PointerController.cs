@@ -3,16 +3,11 @@ using UnityEngine.InputSystem;
 
 public class PointerController : MonoBehaviour
 {
-    /* currentConveyor refers to the conveyor the pointer is manipulating
-     * hoveredConveyor refers to the conveyor the pointer is hovering over */
     ConveyorManager conveyorManager;
-    [SerializeField] Conveyor currentConveyor;
-    [SerializeField] Conveyor hoveredConveyor;
     float placementHeight;
     
     [SerializeField] GameObject conveyorPrefab;
     [SerializeField] Transform zeroTransform;
-    [SerializeField] LayerMask uiLayer;
     private void Start()
     {
         conveyorManager = FindAnyObjectByType<ConveyorManager>();
@@ -31,42 +26,44 @@ public class PointerController : MonoBehaviour
         /* Physics Raycast to check if pointer is hovering over a conveyor */
         if (Physics.Raycast(pointerRay, out RaycastHit hit, 1000.0f))
         {
-            if (hit.collider.gameObject.layer == uiLayer) Debug.Log("UI HIT");
-            if (hit.collider.gameObject.GetComponentInParent<Conveyor>())
+            Conveyor conveyor = hit.collider.gameObject.GetComponentInParent<Conveyor>();
+            if (conveyor)
             {
-                hoveredConveyor = hit.collider.gameObject.GetComponentInParent<Conveyor>();
-                if (currentConveyor && hoveredConveyor)
-                    conveyorManager.CalculateClosestConveyorPoint(hit.point, currentConveyor, hoveredConveyor);
+                conveyorManager.SetHoveredConveyor(conveyor);
+                if (conveyorManager.GetCurrentConveyor() && conveyorManager.GetHoveredConveyor())
+                    conveyorManager.CalculateClosestConveyorPoint(hit.point);
             }
-            else if (currentConveyor != null && currentConveyor.IsSnapped())
+            else if (conveyorManager.GetCurrentConveyor() != null && conveyorManager.GetCurrentConveyor().IsSnapped())
             {
-                hoveredConveyor = null;
-                currentConveyor.UnsnapFromPosition();
+                conveyorManager.SetHoveredConveyor(null);
+                conveyorManager.GetCurrentConveyor().UnsnapFromPosition();
             }
         }
         else
         {
-            hoveredConveyor = null;
-            if (currentConveyor != null && currentConveyor.IsSnapped())
-                currentConveyor.UnsnapFromPosition();
+            conveyorManager.SetHoveredConveyor(null);
+            if (conveyorManager.GetCurrentConveyor() != null && conveyorManager.GetCurrentConveyor().IsSnapped())
+            {
+                conveyorManager.GetCurrentConveyor().UnsnapFromPosition();
+            }
         }
 
         /* Plane Raycast provides a fixed height for the currentConveyor */
-        if (currentConveyor != null && !currentConveyor.IsSnapped())
+        if (conveyorManager.GetCurrentConveyor() != null && !conveyorManager.GetCurrentConveyor().IsSnapped())
         {
             if (horizontalPlane.Raycast(pointerRay, out float pos))
             {
                 Vector3 worldPosition = pointerRay.GetPoint(pos);
                 Debug.Log(worldPosition);
-                currentConveyor.gameObject.transform.position = worldPosition;
+                conveyorManager.GetCurrentConveyor().gameObject.transform.position = worldPosition;
             }
         }
     }
 
     public void SelectConveyor(Conveyor conveyor)
     {
-        currentConveyor = conveyor;
-        Collider conveyorCollider = currentConveyor.GetComponentInChildren<Collider>();
+        conveyorManager.SetCurrentConveyor(conveyor);
+        Collider conveyorCollider = conveyorManager.GetCurrentConveyor().GetComponentInChildren<Collider>();
         if (conveyor.IsSnapped())
             conveyor.UnsnapFromPosition();
         conveyorCollider.enabled = false;
@@ -74,13 +71,10 @@ public class PointerController : MonoBehaviour
 
     public void DeselectConveyor()
     { 
-        Collider conveyorCollider = currentConveyor.GetComponentInChildren<Collider>();
+        Collider conveyorCollider = conveyorManager.GetCurrentConveyor().GetComponentInChildren<Collider>();
         conveyorCollider.enabled = true;
-        currentConveyor = null;
+        conveyorManager.SetCurrentConveyor(null);
     }
-
-    public Conveyor GetCurrentConveyor() { return currentConveyor; }
-    public Conveyor GetHoveredConveyor() { return hoveredConveyor; }
 
     /*
     Cast a ray from mouse into world space

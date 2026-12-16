@@ -8,14 +8,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] InputActionReference select;
     [SerializeField] InputActionReference moveCamera;
     [SerializeField] InputActionReference scrollWheel;
-    [SerializeField] InputActionReference Rotate;
-    PointerController pointerController;
+    [SerializeField] InputActionReference rotate;
+    ConveyorManager conveyorManager;
     UIManager uiManager;
     
 
     private void Start()
     {
-        pointerController = GetComponent<PointerController>();
+        conveyorManager = FindAnyObjectByType<ConveyorManager>();
         uiManager = FindAnyObjectByType<UIManager>();
     }
 
@@ -23,12 +23,16 @@ public class PlayerController : MonoBehaviour
     {
         select.action.Enable();
         select.action.started += Select;
+        rotate.action.Enable();
+        rotate.action.started += Rotate;
     }
 
     private void OnDisable()
     {
         select.action.started -= Select;
         select.action.Disable();
+        rotate.action.started -= Rotate;
+        rotate.action.Disable();
     }
 
     private void Update()
@@ -41,12 +45,19 @@ public class PlayerController : MonoBehaviour
 
     void Select(InputAction.CallbackContext action)
     {
-        if (pointerController.GetCurrentConveyor())
-            pointerController.GetCurrentConveyor().EnterPlacedState();
-        else if (pointerController.GetHoveredConveyor())
+        if (conveyorManager.GetCurrentConveyor())
+            conveyorManager.PlaceCurrentConveyor();
+        else if (conveyorManager.GetHoveredConveyor())
             /* Open UI widget that provides buttons such as edit, speed and name */
-            uiManager.DisplayConveyorCanvas(pointerController.GetHoveredConveyor());
+            uiManager.DisplayConveyorCanvas(conveyorManager.GetHoveredConveyor());
         else
             uiManager.RemoveConveyorCanvas();
+    }
+
+    void Rotate(InputAction.CallbackContext action)
+    {
+        if (!conveyorManager.GetCurrentConveyor()) 
+            return;
+        conveyorManager.GetCurrentConveyor().RotateConveyor();
     }
 }

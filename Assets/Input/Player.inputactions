@@ -35,6 +35,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Rotate",
+                    "type": "Button",
+                    "id": "5ba39394-5cec-4cd3-b093-634e74a22eae",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -81,33 +91,15 @@
                     "action": "Scroll_Wheel",
                     "isComposite": false,
                     "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "New action map",
-            "id": "60795ba5-e778-4852-aab9-eaf87bb85d5c",
-            "actions": [
-                {
-                    "name": "New action",
-                    "type": "Button",
-                    "id": "70032f48-1b10-4989-9023-3c92af4ef439",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                }
-            ],
-            "bindings": [
+                },
                 {
                     "name": "",
-                    "id": "a534bb00-eb6b-41f9-8d4e-f740e8c8435b",
+                    "id": "2a49ad4f-d2a4-46b2-97dd-61a5169951a9",
                     "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard + VirtualMouse",
-                    "action": "New action",
+                    "action": "Rotate",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

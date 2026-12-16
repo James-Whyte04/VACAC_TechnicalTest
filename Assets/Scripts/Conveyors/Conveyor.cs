@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum ConveyorState
@@ -6,80 +7,57 @@ public enum ConveyorState
     Placed
 }
 
-[System.Serializable]
-public struct ConveyorPoint
-{
-    public string pointName;
-    public Transform pointTransform;
-    public Transform connectedTransform;
-}
-
 [SelectionBase]
 public class Conveyor : MonoBehaviour
 {
-    [SerializeField] ConveyorPoint startPoint;
-    [SerializeField] ConveyorPoint endPoint;
-    [SerializeField][Min(0.0f)] float conveyorSpeed;
+    [SerializeField] List<ConveyorConnectionPoint> conveyorConnectionPoints = new List<ConveyorConnectionPoint>();
+    [SerializeField][Min(1.0f)] float conveyorSpeed;
     PointerController mouseController;
-    Collider collider;
+    [SerializeField] Collider collider;
+    Rigidbody rb;  
     float conveyorAngle;
-    bool canConnect = true;
+    bool canRotate = true;
     bool isSnapped;
     ConveyorState conveyorState;
-
-    private void Reset()
-    {
-        /* Initialise points */
-        startPoint.pointName = "Start_Point";
-        endPoint.pointName = "End_Point";
-        ValidatePoint(ref startPoint);
-        ValidatePoint(ref endPoint);
-        collider = GetComponentInChildren<Collider>();
-    }
-
-    private void OnValidate()
-    {
-        /* Varify point transforms are valid */
-        startPoint.pointName = "Start_Point";
-        endPoint.pointName = "End_Point";
-        ValidatePoint(ref startPoint);
-        ValidatePoint(ref endPoint);
-        collider = GetComponentInChildren<Collider>();
-    }
 
     private void Start()
     {
         mouseController = FindAnyObjectByType<PointerController>();
-        collider = GetComponentInChildren<Collider>();
-    }
-
-    void ValidatePoint(ref ConveyorPoint point)
-    {
-        if (point.pointTransform != null) return;
-
-        Transform existingPoint = transform.Find(point.pointName);
-        if (existingPoint != null) point.pointTransform = existingPoint;
-        else
+        rb = GetComponentInChildren<Rigidbody>();
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider c in colliders)
         {
-            GameObject newPoint = new GameObject(point.pointName);
-            newPoint.transform.SetParent(transform, false);
-            point.pointTransform = newPoint.transform;
+            if (!c.isTrigger)
+            {
+                collider = c;
+                break;
+            }
         }
     }
 
     public void RotateConveyor()
     {
+        if (!canRotate) return;
         conveyorAngle += 90.0f;
+        if (conveyorAngle >= 360.0f)
+            conveyorAngle = .0f;
         transform.eulerAngles = new Vector3(0.0f, conveyorAngle, 0.0f);
+        
     }
 
-    public void SnapToPosition(Vector3 position, Vector3 offset)
-    {
-        gameObject.transform.position = position - offset;
+    public void SnapToPosition(Vector3 currentPosition, Vector3 connectionTransform)
+    { 
+        Vector3 positionOffset = connectionTransform - currentPosition;
+        transform.position += positionOffset;
         isSnapped = true;
+        canRotate = false;
     }
 
-    public void UnsnapFromPosition() { isSnapped = false; }
+    public void UnsnapFromPosition() 
+    {
+        isSnapped = false;
+        canRotate = true;
+    }
     public void EnterEditState()
     {
         collider.enabled = false;
@@ -95,12 +73,13 @@ public class Conveyor : MonoBehaviour
     }
 
     /* Getters */
-    public ConveyorPoint GetStartPoint() { return startPoint; }
-    public ConveyorPoint GetEndPoint() { return endPoint; }
+    public List<ConveyorConnectionPoint> GetConnectionPoints() { return conveyorConnectionPoints; }
     public float GetConveyorSpeed() {  return conveyorSpeed; }
     public ConveyorState GetConveyorState() { return conveyorState; }
-    public bool CanConnect() { return canConnect; }
+    public float GetConveyorAngle() { return conveyorAngle; }
     public bool IsSnapped() { return isSnapped; }
+   /* public Vector3 GetConveyorDirection() { return (endPoint.pointTransform.position - startPoint.pointTransform.position).normalized; }
+    public float GetConveyorLength() { return Vector3.Distance(endPoint.pointTransform.position, startPoint.pointTransform.position); }
 
     /* Setters */
     public void SetConveyorState(ConveyorState state) { conveyorState = state; }

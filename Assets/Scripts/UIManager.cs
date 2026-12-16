@@ -64,13 +64,15 @@ public class UIManager : MonoBehaviour
 
     public void ChangeConveyorSpeed(float speed)
     {
-        if (!conveyorUIProperties.displayedConveyor) return;
+        if (!conveyorUIProperties.displayedConveyor) 
+            return;
         conveyorUIProperties.displayedConveyor.SetConveyorSpeed(speed);
     }
 
     public void EditConveyor()
     {
-        if (!conveyorUIProperties.displayedConveyor) return;
+        if (!conveyorUIProperties.displayedConveyor) 
+            return;
         Debug.Log("EDITING CONVEYOR");
         pointerController.SelectConveyor(conveyorUIProperties.displayedConveyor);
     }

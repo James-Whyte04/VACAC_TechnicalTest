@@ -2213,13 +2213,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cdb3392ceecede46bde2c72fd8ca6f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseController
-  currentConveyor: {fileID: 0}
-  hoveredConveyor: {fileID: 0}
   conveyorPrefab: {fileID: 4028870649853562135, guid: 25195fcf1ba99c847a17c069dde946ae, type: 3}
   zeroTransform: {fileID: 234682251}
-  uiLayer:
-    serializedVersion: 2
-    m_Bits: 32
 --- !u!114 &961739755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2235,7 +2230,7 @@ MonoBehaviour:
   select: {fileID: 3046505126002108279, guid: a1a692ab9d2829a40a398b5f4da27f50, type: 3}
   moveCamera: {fileID: -8263758468639471560, guid: a1a692ab9d2829a40a398b5f4da27f50, type: 3}
   scrollWheel: {fileID: -7563661330593265638, guid: a1a692ab9d2829a40a398b5f4da27f50, type: 3}
-  Rotate: {fileID: 0}
+  rotate: {fileID: -3645215671809342338, guid: a1a692ab9d2829a40a398b5f4da27f50, type: 3}
 --- !u!114 &961739756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4981,6 +4976,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6d1d4ada3d3ed04789388fe0cf6f434, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConveyorManager
+  currentConveyor: {fileID: 0}
+  hoveredConveyor: {fileID: 0}
 --- !u!1 &2100152740
 GameObject:
   m_ObjectHideFlags: 0
@@ -5160,7 +5157,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5522538875154586156, guid: 25195fcf1ba99c847a17c069dde946ae, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.17
+      value: 2.27
       objectReference: {fileID: 0}
     - target: {fileID: 5522538875154586156, guid: 25195fcf1ba99c847a17c069dde946ae, type: 3}
       propertyPath: m_LocalPosition.y

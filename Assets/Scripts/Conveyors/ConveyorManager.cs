@@ -4,6 +4,10 @@ using UnityEngine;
 public class ConveyorManager : MonoBehaviour
 {
     HashSet<Conveyor> conveyors = new HashSet<Conveyor>();
+    /* currentConveyor refers to the conveyor the pointer is manipulating
+     * hoveredConveyor refers to the conveyor the pointer is hovering over */
+    [SerializeField] Conveyor currentConveyor;
+    [SerializeField] Conveyor hoveredConveyor;
 
     private void Start()
     {
@@ -16,62 +20,57 @@ public class ConveyorManager : MonoBehaviour
     }
 
     /* Method for snapping the currentConveyor to the closest side of the hovered conveyor */
-    public void CalculateClosestConveyorPoint(Vector3 MouseHitPosition, Conveyor currentConveyor, Conveyor hoveredConveyor)
+    public void CalculateClosestConveyorPoint(Vector3 mouseHitPosition)
     {
-        if (!currentConveyor.CanConnect()) return;
+        float shortestConnectionDist = float.PositiveInfinity;
+        float conveyorAngleDifference = Mathf.Abs(currentConveyor.GetConveyorAngle() - hoveredConveyor.GetConveyorAngle());
 
-        ConveyorPoint hoveredStartPoint = hoveredConveyor.GetStartPoint();
-        ConveyorPoint hoveredEndPoint = hoveredConveyor.GetEndPoint();
-        float distToStartPoint = .0f;
-        float distToEndPoint = .0f;
-        bool canConnectToStart = false;
-        bool canConnectToEnd = false;
+        ConveyorConnectionPoint closestCurrentPoint = null;
+        ConveyorConnectionPoint closestHoveredPoint = null;
 
-        /* Check if the hovered conveyor has availible connections and calculate their distance */
-        if (!hoveredStartPoint.connectedTransform)
+        foreach (var currentPoint in currentConveyor.GetConnectionPoints())
         {
-            canConnectToStart = true;
-            distToStartPoint =
-                Vector3.Distance(MouseHitPosition, hoveredStartPoint.pointTransform.position);
-        }
-        if (!hoveredEndPoint.connectedTransform)
-        {
-            canConnectToEnd = true;
-            distToEndPoint =
-                Vector3.Distance(MouseHitPosition, hoveredEndPoint.pointTransform.position);
-        }
+            currentPoint.FindCompatibleConnections(conveyorAngleDifference);
 
-        if (canConnectToStart && canConnectToEnd)
-        {
-            if (distToStartPoint < distToEndPoint)
+            List<ConveyorConnectionSide> compatibleSides = currentPoint.GetCompatibleConnections();
+
+            if (compatibleSides.Count == 0)
+                continue;
+
+            foreach (var hoveredPoint in hoveredConveyor.GetConnectionPoints())
             {
-                /* Connect the currentConveyor end point to the hoveredConveyor start point */
-                currentConveyor.SnapToPosition(hoveredStartPoint.pointTransform.position,
-                    currentConveyor.GetEndPoint().pointTransform.localPosition);
-            }
-            else
-            {
-                /* Connect the currentConveyor start point to the hoveredConveyor end point */
-                currentConveyor.SnapToPosition(hoveredEndPoint.pointTransform.position,
-                    currentConveyor.GetStartPoint().pointTransform.localPosition);
+                if (!compatibleSides.Contains(hoveredPoint.GetConnectionSide()))
+                    continue;
+                /* check if hovered point is occupied */
+                if (hoveredPoint.connectedConveyorPoint)
+                    continue;
+
+                float distance = Vector3.Distance(mouseHitPosition, hoveredPoint.gameObject.transform.position);
+
+                if (distance < shortestConnectionDist)
+                {
+                    shortestConnectionDist = distance;
+                    closestCurrentPoint = currentPoint;
+                    closestHoveredPoint = hoveredPoint;
+                }
             }
         }
-        else if (canConnectToStart)
+        if (closestCurrentPoint != null && closestHoveredPoint != null)
         {
-            /* Connect the currentConveyor end point to the hoveredConveyor start point */
-            currentConveyor.SnapToPosition(hoveredStartPoint.pointTransform.position,
-                currentConveyor.GetEndPoint().pointTransform.localPosition);
-        }
-        else if (canConnectToEnd)
-        {
-            /* Connect the currentConveyor start point to the hoveredConveyor end point */
-            currentConveyor.SnapToPosition(hoveredEndPoint.pointTransform.position,
-                currentConveyor.GetStartPoint().pointTransform.localPosition);
+            currentConveyor.SnapToPosition(closestCurrentPoint.gameObject.transform.position, closestHoveredPoint.gameObject.transform.position);
         }
     }
 
-    public void ReconfigureConveyorList()
+    public void PlaceCurrentConveyor()
     {
-
+        currentConveyor.EnterPlacedState();
     }
+
+    /* Getters */
+    public Conveyor GetCurrentConveyor() { return currentConveyor; }
+    public Conveyor GetHoveredConveyor() { return hoveredConveyor; }
+
+    /* Setters */
+    public void SetCurrentConveyor(Conveyor conveyor) { currentConveyor = conveyor; }
+    public void SetHoveredConveyor(Conveyor conveyor) { hoveredConveyor = conveyor; }
 }
