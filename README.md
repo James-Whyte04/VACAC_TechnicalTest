@@ -17,4 +17,5 @@ https://github.com/James-Whyte04/VACAC_TechnicalTest
 
 ## Known bug
 *   Scenario: A product is above a connecting point between two belts and has only just transition onto the second belt
+    
     Bug: If the newly transitioned belt is deleted, the product will travel back to the towards the previous belt before falling off, This is due to the OnTriggerEnter method inside the Product class; However, I was unable to resolve this issue before the deadline 
