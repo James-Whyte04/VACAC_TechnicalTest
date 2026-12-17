@@ -9,6 +9,8 @@ This project is a technical test provided by VACAC, created within a 48-hour tim
 *   Conveyor belt management (speed and placement adjustment)
 *   Real-time pathing along a conveyor belt configuration 
 
+Folders containing the code for the conveyor and other systems used in the project can be found in Assets/Scripts
+
 ## Demo video
 https://drive.google.com/file/d/13aXkGKxnF9OxG7BJP1gghJFCdltf4_2i/view?usp=sharing
 
