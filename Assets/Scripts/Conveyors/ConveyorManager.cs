@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class ConveyorManager : MonoBehaviour
 {
-    HashSet<Conveyor> conveyors = new HashSet<Conveyor>();
     /* currentConveyor refers to the conveyor the pointer is manipulating
      * hoveredConveyor refers to the conveyor the pointer is hovering over */
     Conveyor currentConveyor;
@@ -13,15 +12,9 @@ public class ConveyorManager : MonoBehaviour
     private void Start()
     {
         pointerController = FindAnyObjectByType<PointerController>();
-        Conveyor[] convs = FindObjectsByType<Conveyor>();
-        foreach(var c in convs)
-        {
-            conveyors.Add(c);
-            Debug.Log("ADDED");
-        }
     }
 
-    /* Method for snapping the currentConveyor to the closest side of the hovered conveyor */
+    /* Method for calculating and snapping the currentConveyor to the closest side of the hovered conveyor */
     public void CalculateClosestConveyorPoint(Vector3 mouseHitPosition)
     {
         float shortestConnectionDist = float.PositiveInfinity;
@@ -43,10 +36,10 @@ public class ConveyorManager : MonoBehaviour
             {
                 if (!compatibleSides.Contains(hoveredPoint.GetConnectionSide()))
                     continue;
-                /* check if hovered point is occupied */
+                /* Check if hovered point is occupied */
                 if (hoveredPoint.connectedConveyorPoint)
                     continue;
-
+                /* Check distance from mouse point and hovered point  */
                 float distance = Vector3.Distance(mouseHitPosition, hoveredPoint.gameObject.transform.position);
 
                 if (distance < shortestConnectionDist)

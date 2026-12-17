@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/* Class that handles pointer related actions
+ * Stored in the player cameral */
 public class PointerController : MonoBehaviour
 {
     ConveyorManager conveyorManager;
@@ -11,11 +13,6 @@ public class PointerController : MonoBehaviour
     private void Start()
     {
         conveyorManager = FindAnyObjectByType<ConveyorManager>();
-        
-        ///* PLACEHOLDER CODE FOR TESTING */
-        //GameObject obj = Instantiate(conveyorPrefab, zeroTransform.position, Quaternion.identity);
-        //SelectConveyor(obj.GetComponent<Conveyor>());
-        ///* END OF PLACEHOLDER CODE */
     }
 
     private void LateUpdate()
@@ -67,8 +64,6 @@ public class PointerController : MonoBehaviour
 
     public void DeselectConveyor()
     { 
-        Collider conveyorCollider = conveyorManager.GetCurrentConveyor().GetComponentInChildren<Collider>();
-        conveyorCollider.enabled = true;
         conveyorManager.SetCurrentConveyor(null);
     }
 

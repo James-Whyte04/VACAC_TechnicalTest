@@ -9,7 +9,8 @@ public enum ConveyorConnectionSide
     Left,
     Right,
 }
-
+/* Class that is placed on Conveyors to provide a connection point
+ * that will allow the conveyor to connect to a configuration */
 public class ConveyorConnectionPoint : MonoBehaviour
 {
     public string pointName;
@@ -85,9 +86,12 @@ public class ConveyorConnectionPoint : MonoBehaviour
         }
     }
 
-    public void SetConnectedTransform(ConveyorConnectionPoint connectionPoint) { connectedConveyorPoint = connectionPoint; }
+    /* Getters */
     public List<ConveyorConnectionSide> GetCompatibleConnections() { return compatibleConnection; }
     public ConveyorConnectionSide GetConnectionSide() { return connectionSide; }
     public Conveyor GetConveyor() { return conveyor; }
+
+    /* Setters */
+    public void SetConnectedTransform(ConveyorConnectionPoint connectionPoint) { connectedConveyorPoint = connectionPoint; }
 }
 

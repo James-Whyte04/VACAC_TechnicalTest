@@ -1,5 +1,6 @@
 using UnityEngine;
 
+/* This class handles the removal of freefalling products */
 public class FloorBarrier : MonoBehaviour
 {
     Collider collider;

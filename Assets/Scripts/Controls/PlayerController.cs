@@ -1,8 +1,9 @@
-using TMPro.EditorUtilities;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
+/* Class that handles player button inputs
+ * Stored in the player camera */
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] InputActionReference select;
@@ -58,8 +59,9 @@ public class PlayerController : MonoBehaviour
         if (isControllingCamera)
         {
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();
-            Vector3 movement = new Vector3(-mouseDelta.x, 0.0f, -mouseDelta.y);
-            transform.Translate(movement * cameraSensitivity * Time.deltaTime, Space.World);
+            Quaternion cameraYaw = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+            Vector3 cameraMovement = cameraYaw * new Vector3(-mouseDelta.x, 0f, -mouseDelta.y);
+            transform.position += cameraMovement * cameraSensitivity * Time.deltaTime;
         }
     }
 

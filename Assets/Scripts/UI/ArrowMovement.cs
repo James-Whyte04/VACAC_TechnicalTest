@@ -1,5 +1,6 @@
 using UnityEngine;
 
+/* Script for the arrow prefab seen after selecting a conveyor */
 public class ArrowMovement : MonoBehaviour
 {
     [SerializeField] bool faceCamera = true;

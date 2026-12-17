@@ -15,6 +15,7 @@ struct ConveyorUIEditorProperties
     [NonSerialized] public GameObject arrowObject;
 }
 
+/* Class for all UI related functions */
 public class UIManager : MonoBehaviour
 {
     [SerializeField] Canvas gameplayCanvas;
@@ -33,7 +34,7 @@ public class UIManager : MonoBehaviour
         pointerController = FindAnyObjectByType<PointerController>();
         CanvasToFocus(gameplayCanvas);
     }
-
+    
     public void CanvasToFocus(Canvas canvas)
     {
         RemoveAllDisplayedCanvas();
@@ -86,6 +87,7 @@ public class UIManager : MonoBehaviour
         if (!conveyorUIProperties.displayedConveyor) 
             return;
         pointerController.SelectConveyor(conveyorUIProperties.displayedConveyor);
+        RemoveConveyorCanvas();
     }
 
     public void SpawnConveyor(GameObject conveyorPrefab)

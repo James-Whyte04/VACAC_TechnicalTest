@@ -26,7 +26,7 @@ public class Product : MonoBehaviour
     {
         if (!rb.isKinematic)
             return;
-        /* This checks if the current conveyor has been deleted */
+        /* Checks if the current conveyor has been deleted */
         if (currentConveyor == null)
         {
             DetachFromConveyor(); 
@@ -59,6 +59,7 @@ public class Product : MonoBehaviour
         UpdateConveyor(conveyor);
     }
 
+    /* Updates the current and previous conveyor references */
     void UpdateConveyor(Conveyor nextConveyor)
     {
         prevConveyor = currentConveyor;
@@ -71,6 +72,7 @@ public class Product : MonoBehaviour
         CalculateDirectionAndDestination(currentConveyor);
     }
 
+    /* Handles the transition between two conveyor segments */
     void TransitionToNextConveyor()
     {
         if (!currentConveyor)

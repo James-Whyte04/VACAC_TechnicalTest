@@ -8,12 +8,8 @@ public enum ConveyorState
     Edit,
     Placed
 }
-public enum ConveyorIncline
-{
-    None,
-    Incline
-}
 
+/* Base class for individual conveyors */
 [SelectionBase]
 public class Conveyor : MonoBehaviour
 {
@@ -42,6 +38,7 @@ public class Conveyor : MonoBehaviour
                 break;
             }
         }
+        /* Set default angle */
         conveyorAngle = 0.0f;
         transform.eulerAngles = new Vector3(0.0f, conveyorAngle, 0.0f);
     }
@@ -62,6 +59,7 @@ public class Conveyor : MonoBehaviour
         
     }
 
+    /* For snapping the conveyor to a desired location */
     public void SnapToPosition(Vector3 currentPosition, Vector3 connectionTransform)
     { 
         Vector3 positionOffset = connectionTransform - currentPosition;
