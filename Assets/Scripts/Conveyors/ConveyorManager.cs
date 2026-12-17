@@ -6,11 +6,13 @@ public class ConveyorManager : MonoBehaviour
     HashSet<Conveyor> conveyors = new HashSet<Conveyor>();
     /* currentConveyor refers to the conveyor the pointer is manipulating
      * hoveredConveyor refers to the conveyor the pointer is hovering over */
-    [SerializeField] Conveyor currentConveyor;
-    [SerializeField] Conveyor hoveredConveyor;
+    Conveyor currentConveyor;
+    Conveyor hoveredConveyor;
+    PointerController pointerController;
 
     private void Start()
     {
+        pointerController = FindAnyObjectByType<PointerController>();
         Conveyor[] convs = FindObjectsByType<Conveyor>();
         foreach(var c in convs)
         {
@@ -23,7 +25,7 @@ public class ConveyorManager : MonoBehaviour
     public void CalculateClosestConveyorPoint(Vector3 mouseHitPosition)
     {
         float shortestConnectionDist = float.PositiveInfinity;
-        float conveyorAngleDifference = Mathf.Abs(currentConveyor.GetConveyorAngle() - hoveredConveyor.GetConveyorAngle());
+        float conveyorAngleDifference = Mathf.DeltaAngle(hoveredConveyor.GetConveyorAngle(), currentConveyor.GetConveyorAngle());
 
         ConveyorConnectionPoint closestCurrentPoint = null;
         ConveyorConnectionPoint closestHoveredPoint = null;
@@ -64,6 +66,7 @@ public class ConveyorManager : MonoBehaviour
     public void PlaceCurrentConveyor()
     {
         currentConveyor.EnterPlacedState();
+        pointerController.DeselectConveyor();
     }
 
     /* Getters */

@@ -28,12 +28,12 @@
                 },
                 {
                     "name": "Scroll_Wheel",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "e10dedec-cd7c-41b7-b85e-bac962bc3928",
-                    "expectedControlType": "",
+                    "expectedControlType": "Integer",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false,
+                    "initialStateCheck": true,
                     "priority": 0
                 },
                 {
@@ -73,20 +73,9 @@
                 {
                     "name": "",
                     "id": "d9c34ead-b351-47b9-a52b-412ff08b60da",
-                    "path": "<Mouse>/forwardButton",
+                    "path": "<Mouse>/scroll",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard + VirtualMouse",
-                    "action": "Scroll_Wheel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "23cdc9b8-525f-4e43-b700-64f892088ab2",
-                    "path": "<Mouse>/backButton",
-                    "interactions": "",
-                    "processors": "Invert",
                     "groups": ";Keyboard + VirtualMouse",
                     "action": "Scroll_Wheel",
                     "isComposite": false,

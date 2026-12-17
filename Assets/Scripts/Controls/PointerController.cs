@@ -12,10 +12,10 @@ public class PointerController : MonoBehaviour
     {
         conveyorManager = FindAnyObjectByType<ConveyorManager>();
         
-        /* PLACEHOLDER CODE FOR TESTING */
-        GameObject obj = Instantiate(conveyorPrefab, zeroTransform.position, Quaternion.identity);
-        SelectConveyor(obj.GetComponent<Conveyor>());
-        /* END OF PLACEHOLDER CODE */
+        ///* PLACEHOLDER CODE FOR TESTING */
+        //GameObject obj = Instantiate(conveyorPrefab, zeroTransform.position, Quaternion.identity);
+        //SelectConveyor(obj.GetComponent<Conveyor>());
+        ///* END OF PLACEHOLDER CODE */
     }
 
     private void LateUpdate()
@@ -54,7 +54,6 @@ public class PointerController : MonoBehaviour
             if (horizontalPlane.Raycast(pointerRay, out float pos))
             {
                 Vector3 worldPosition = pointerRay.GetPoint(pos);
-                Debug.Log(worldPosition);
                 conveyorManager.GetCurrentConveyor().gameObject.transform.position = worldPosition;
             }
         }
@@ -63,10 +62,7 @@ public class PointerController : MonoBehaviour
     public void SelectConveyor(Conveyor conveyor)
     {
         conveyorManager.SetCurrentConveyor(conveyor);
-        Collider conveyorCollider = conveyorManager.GetCurrentConveyor().GetComponentInChildren<Collider>();
-        if (conveyor.IsSnapped())
-            conveyor.UnsnapFromPosition();
-        conveyorCollider.enabled = false;
+        conveyor.EnterEditState();
     }
 
     public void DeselectConveyor()
@@ -76,16 +72,9 @@ public class PointerController : MonoBehaviour
         conveyorManager.SetCurrentConveyor(null);
     }
 
-    /*
-    Cast a ray from mouse into world space
-    first check if currentConveyor = null:
-        TRUE:
-        check if user is colliding with a conveyor:
-            TRUE: 
-            Check if mouse is pressed:
-                TRUE:
-                select the currentConveyor --> event for UI
-        FALSE:
-        connect currentConveyor to closest free side
-     */
+    public void AdjustPlacementHeight(float num)
+    {
+        placementHeight += num;
+        Mathf.Clamp(placementHeight, 0.0f, 10.0f);
+    }
 }

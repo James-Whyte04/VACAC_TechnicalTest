@@ -1,16 +1,19 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [System.Serializable]
-struct ConveyorUIProperties 
+struct ConveyorUIEditorProperties 
 {
     public TextMeshProUGUI conveyorCanvasText;
     public Conveyor displayedConveyor;
     public Slider conveyorSpeedSlider;
+    public GameObject arrowPrefab;
+    [NonSerialized] public GameObject arrowObject;
 }
-
 
 public class UIManager : MonoBehaviour
 {
@@ -19,14 +22,16 @@ public class UIManager : MonoBehaviour
     [SerializeField] Canvas controlsMenuCanvas;
     /* Conveyor Canvas Data */
     [SerializeField] Canvas conveyorCanvas;
-    [SerializeField] ConveyorUIProperties conveyorUIProperties;
+    [SerializeField] ConveyorUIEditorProperties conveyorUIProperties;
 
     PointerController pointerController;
+    ConveyorManager conveyorManager;
     List<Canvas> displayedCanvas = new List<Canvas>();
 
     private void Start()
     {
         pointerController = FindAnyObjectByType<PointerController>();
+        CanvasToFocus(gameplayCanvas);
     }
 
     public void CanvasToFocus(Canvas canvas)
@@ -47,10 +52,15 @@ public class UIManager : MonoBehaviour
     public void DisplayControlsCanvas() { CanvasToFocus(controlsMenuCanvas); }
  
     /* Conveyor Canvas functions */
+
     public void DisplayConveyorCanvas(Conveyor conveyorToDisplay) 
     {
-        /* Add a number above or onto each conveyor, to represent its index */
+        if (conveyorCanvas.gameObject.activeInHierarchy)
+            RemoveConveyorCanvas();
         conveyorUIProperties.displayedConveyor = conveyorToDisplay;
+        Vector3 conveyorPosition = conveyorToDisplay.gameObject.transform.position;
+        conveyorPosition.y += 1.5f;
+        conveyorUIProperties.arrowObject = Instantiate(conveyorUIProperties.arrowPrefab, conveyorPosition, Quaternion.identity);
         conveyorUIProperties.conveyorCanvasText.text = "Conveyor";
         conveyorUIProperties.conveyorSpeedSlider.value = conveyorUIProperties.displayedConveyor.GetConveyorSpeed();
         conveyorCanvas.gameObject.SetActive(true);
@@ -59,6 +69,8 @@ public class UIManager : MonoBehaviour
     public void RemoveConveyorCanvas()
     {
         conveyorUIProperties.displayedConveyor = null;
+        Destroy(conveyorUIProperties.arrowObject);
+        conveyorUIProperties.arrowObject = null;
         conveyorCanvas.gameObject.SetActive(false);
     }
 
@@ -73,7 +85,33 @@ public class UIManager : MonoBehaviour
     {
         if (!conveyorUIProperties.displayedConveyor) 
             return;
-        Debug.Log("EDITING CONVEYOR");
         pointerController.SelectConveyor(conveyorUIProperties.displayedConveyor);
+    }
+
+    public void SpawnConveyor(GameObject conveyorPrefab)
+    {
+        GameObject obj = Instantiate(conveyorPrefab, Vector3.zero, Quaternion.identity);
+        pointerController.SelectConveyor(obj.GetComponent<Conveyor>());
+    }
+
+    public void DeleteConveyor()
+    {
+        if (!conveyorUIProperties.displayedConveyor)
+        {
+            Debug.LogWarning("UI Manager: displayed container is null, cannot delete null object.");
+            return;
+        }
+        Destroy(conveyorUIProperties.displayedConveyor.gameObject);
+        RemoveConveyorCanvas();
+    }
+
+    public void ReloadLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void ExitGame()
+    {
+        Application.Quit();
     }
 }

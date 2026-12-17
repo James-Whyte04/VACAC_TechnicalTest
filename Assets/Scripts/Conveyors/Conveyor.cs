@@ -1,10 +1,17 @@
 using System.Collections.Generic;
+using System.Net;
 using UnityEngine;
+using UnityEngine.Events;
 
 public enum ConveyorState
 { 
     Edit,
     Placed
+}
+public enum ConveyorIncline
+{
+    None,
+    Incline
 }
 
 [SelectionBase]
@@ -12,17 +19,19 @@ public class Conveyor : MonoBehaviour
 {
     [SerializeField] List<ConveyorConnectionPoint> conveyorConnectionPoints = new List<ConveyorConnectionPoint>();
     [SerializeField][Min(1.0f)] float conveyorSpeed;
-    PointerController mouseController;
     [SerializeField] Collider collider;
-    Rigidbody rb;  
+    PointerController pointerController;
+    [SerializeField] ConveyorState conveyorState = ConveyorState.Placed;
+    Rigidbody rb;
     float conveyorAngle;
     bool canRotate = true;
     bool isSnapped;
-    ConveyorState conveyorState;
+
+    public UnityEvent RemoveProducts;
 
     private void Start()
     {
-        mouseController = FindAnyObjectByType<PointerController>();
+        pointerController = FindAnyObjectByType<PointerController>();
         rb = GetComponentInChildren<Rigidbody>();
         Collider[] colliders = GetComponentsInChildren<Collider>();
         foreach (Collider c in colliders)
@@ -33,6 +42,14 @@ public class Conveyor : MonoBehaviour
                 break;
             }
         }
+        conveyorAngle = 0.0f;
+        transform.eulerAngles = new Vector3(0.0f, conveyorAngle, 0.0f);
+    }
+
+    private void OnDestroy()
+    {
+        RemoveProducts.Invoke();
+        RemoveProducts.RemoveAllListeners();
     }
 
     public void RotateConveyor()
@@ -60,28 +77,36 @@ public class Conveyor : MonoBehaviour
     }
     public void EnterEditState()
     {
-        collider.enabled = false;
         conveyorState = ConveyorState.Edit;
-        mouseController.SelectConveyor(this);
+        collider.enabled = false;
+        RemoveProducts.Invoke();
     }
 
     public void EnterPlacedState()
     {
-        collider.enabled = true;
         conveyorState = ConveyorState.Placed;
-        mouseController.DeselectConveyor();
+        collider.enabled = true;
     }
 
     /* Getters */
     public List<ConveyorConnectionPoint> GetConnectionPoints() { return conveyorConnectionPoints; }
     public float GetConveyorSpeed() {  return conveyorSpeed; }
-    public ConveyorState GetConveyorState() { return conveyorState; }
     public float GetConveyorAngle() { return conveyorAngle; }
+    public ConveyorConnectionPoint GetEndConnectionPoint()
+    {
+        foreach (var point in conveyorConnectionPoints)
+        {
+            if (point.GetConnectionSide() == ConveyorConnectionSide.End)
+            {
+                return point;
+            }
+        }
+        Debug.Log($"{name} Does not contain an end connection point");
+        return null;
+    }
     public bool IsSnapped() { return isSnapped; }
-   /* public Vector3 GetConveyorDirection() { return (endPoint.pointTransform.position - startPoint.pointTransform.position).normalized; }
-    public float GetConveyorLength() { return Vector3.Distance(endPoint.pointTransform.position, startPoint.pointTransform.position); }
+    public ConveyorState GetConveyorState() { return conveyorState; }
 
     /* Setters */
-    public void SetConveyorState(ConveyorState state) { conveyorState = state; }
     public void SetConveyorSpeed(float speed) { conveyorSpeed = speed; }
 }

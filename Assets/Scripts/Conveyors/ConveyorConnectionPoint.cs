@@ -14,6 +14,7 @@ public class ConveyorConnectionPoint : MonoBehaviour
 {
     public string pointName;
     Collider connectionTrigger;
+    Conveyor conveyor;
     public ConveyorConnectionPoint connectedConveyorPoint;
     [SerializeField] ConveyorConnectionSide connectionSide;
     List<ConveyorConnectionSide> compatibleConnection = new List<ConveyorConnectionSide>();
@@ -21,10 +22,12 @@ public class ConveyorConnectionPoint : MonoBehaviour
     private void Start()
     {
         connectionTrigger = GetComponent<Collider>();
+        conveyor = GetComponentInParent<Conveyor>();
     }
 
     public void FindCompatibleConnections(float conveyorAngleDifference)
     {
+        Debug.Log(conveyorAngleDifference);
         compatibleConnection.Clear();
         switch (connectionSide)
         {
@@ -36,16 +39,16 @@ public class ConveyorConnectionPoint : MonoBehaviour
                 if (conveyorAngleDifference == .0f)
                     compatibleConnection.Add(ConveyorConnectionSide.Front);
                 else if (conveyorAngleDifference == 90.0f)
-                    compatibleConnection.Add(ConveyorConnectionSide.Right);
-                else if (conveyorAngleDifference == 270.0f)
                     compatibleConnection.Add(ConveyorConnectionSide.Left);
+                else if (conveyorAngleDifference == -90.0f)
+                    compatibleConnection.Add(ConveyorConnectionSide.Right);
                 break;
-            case ConveyorConnectionSide.Left:
+            case ConveyorConnectionSide.Right:
                 if (conveyorAngleDifference == 90.0f)
                     compatibleConnection.Add(ConveyorConnectionSide.End);
                 break;
-            case ConveyorConnectionSide.Right:
-                if (conveyorAngleDifference == 270.0f)
+            case ConveyorConnectionSide.Left:
+                if (conveyorAngleDifference == -90.0f)
                     compatibleConnection.Add(ConveyorConnectionSide.End);
                 break;
         }
@@ -58,12 +61,10 @@ public class ConveyorConnectionPoint : MonoBehaviour
             connectedConveyorPoint = connectionPoint;
         else if (distance > .05f && connectionPoint == connectedConveyorPoint)
             connectedConveyorPoint = null;
-        Debug.Log("Connection checked");
     }
 
     private void OnTriggerEnter(Collider collider)
     {
-        Debug.Log("Connection checked");
         Conveyor conveyor = collider.gameObject.GetComponentInParent<Conveyor>();
         if (!conveyor || conveyor == GetComponentInParent<Conveyor>())
             return;
@@ -74,7 +75,6 @@ public class ConveyorConnectionPoint : MonoBehaviour
 
     private void OnTriggerExit(Collider collider)
     {
-        Debug.Log("Connection checked");
         Conveyor conveyor = collider.gameObject.GetComponentInParent<Conveyor>();
         if (!conveyor)
             return;
@@ -88,5 +88,6 @@ public class ConveyorConnectionPoint : MonoBehaviour
     public void SetConnectedTransform(ConveyorConnectionPoint connectionPoint) { connectedConveyorPoint = connectionPoint; }
     public List<ConveyorConnectionSide> GetCompatibleConnections() { return compatibleConnection; }
     public ConveyorConnectionSide GetConnectionSide() { return connectionSide; }
+    public Conveyor GetConveyor() { return conveyor; }
 }
 
